@@ -23,7 +23,10 @@ const createAdmin = async () => {
     });
 
     if (existingAdmin) {
-      console.log("Admin account already exists.");
+      existingAdmin.name = ADMIN_NAME;
+      existingAdmin.password = ADMIN_PASSWORD;
+      await existingAdmin.save();
+      console.log("Admin account updated successfully");
       return;
     }
 
