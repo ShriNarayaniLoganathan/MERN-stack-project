@@ -35,7 +35,6 @@ function GoogleMapPicker({
   onDropoffChange,
 }) {
   const [activeField, setActiveField] = useState("pickup");
-  const [directions, setDirections] = useState(null);
   const [mapCenter, setMapCenter] = useState(defaultCenter);
   const [searchingAddress, setSearchingAddress] = useState(false);
 
@@ -67,7 +66,6 @@ function GoogleMapPicker({
       lng: place.geometry.location.lng(),
     };
 
-    setDirections(null);
     setMapCenter({ lat: location.lat, lng: location.lng });
 
     if (field === "pickup") {
@@ -90,7 +88,6 @@ function GoogleMapPicker({
     const lng = event.latLng.lng();
     const selectedField = activeField;
 
-    setDirections(null);
     setMapCenter({ lat, lng });
 
     const location = {
@@ -148,8 +145,6 @@ function GoogleMapPicker({
     typeof dropoff?.lat === "number" &&
     typeof dropoff?.lng === "number";
 
-  const hasRoute = hasPickup && hasDropoff;
-
   return (
     <div className="google-map-picker">
       <div className="map-search-fields">
@@ -166,7 +161,6 @@ function GoogleMapPicker({
               placeholder="Type pickup location..."
               value={pickup?.address || ""}
               onChange={(event) => {
-                setDirections(null);
                 onPickupChange({
                   address: event.target.value,
                   lat: null,
@@ -191,7 +185,6 @@ function GoogleMapPicker({
               placeholder="Type destination..."
               value={dropoff?.address || ""}
               onChange={(event) => {
-                setDirections(null);
                 onDropoffChange({
                   address: event.target.value,
                   lat: null,
