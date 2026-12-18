@@ -11,3 +11,5 @@ Thumbs.db
 
 .snapshots/
 client/build-verify/
+
+build-verify/
